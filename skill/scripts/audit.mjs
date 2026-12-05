@@ -163,9 +163,14 @@ export function audit(text, file, options = {}) {
       break
     }
 
+    // URL 里的数字不是正文数值（2026-12/04 之类），G5/G6 一律跳过
+    const urlSpans = [...line.matchAll(/https?:\/\/[^\s，。）)」]+/g)]
+      .map(m => [m.index, m.index + m[0].length])
+    const inUrl = (i) => urlSpans.some(([s, e]) => i >= s && i < e)
+
     // G5 年份简写
     const g5 = /(?<![0-9])[0-9]{2}\s*年(代|代初|代末|代中)?/.exec(line)
-    if (g5 && !/[0-9]{4}\s*年/.test(line) && !inRefs(lineNo)) {
+    if (g5 && !inUrl(g5.index) && !/[0-9]{4}\s*年/.test(line) && !inRefs(lineNo)) {
       if (!/^\s*(图|表|注)/.test(line)) {
         push('G5', 'info', lineNo, `两位年份可能缺世纪：${snippet(line, g5.index)}`,
           '写全四位年份，或明确「20 世纪 90 年代」')
@@ -174,7 +179,7 @@ export function audit(text, file, options = {}) {
 
     // G6 数值范围
     const g6 = /[0-9]\s*[-~]\s*[0-9]/.exec(line)
-    if (g6 && !/[0-9]\s*[～—]\s*[0-9]/.test(line)) {
+    if (g6 && !inUrl(g6.index) && !/[0-9]\s*[～—]\s*[0-9]/.test(line)) {
       push('G6', 'info', lineNo, `范围号用半角：${snippet(line, g6.index)}`,
         '数值范围用 ～（或一字线 —），不用半角连字符')
     }
