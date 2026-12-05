@@ -64,6 +64,16 @@ DSH 读包内 `skill/SKILL.md`，与 OpenCode 是同一份文件，改一处两�
 
 ### C. 安装后验证
 
+OpenCode 侧（能列出 `wenshi` 即装对了）：
+
+```powershell
+opencode debug skill | Select-String -Pattern "wenshi" -Context 0,3
+```
+
+输出里 `"name": "wenshi"` 与 `"location": ".../skills/wenshi/SKILL.md"` 两行出现，就说明被识别了。
+
+包自检：
+
 ```powershell
 node test/smoke.mjs                                     # 包结构与脚本行为，53 项
 node skill/scripts/audit.mjs test/fixture-clean.md      # 干净样本：0 问题
