@@ -5,13 +5,15 @@
  * 任何一项失败都会以退出码 1 结束，便于 CI 或安装前确认。
  */
 
-import { readFileSync, existsSync, statSync } from 'node:fs'
+import { readFileSync, existsSync, statSync, mkdtempSync, writeFileSync } from 'node:fs'
+import { tmpdir } from 'node:os'
 import { dirname, join } from 'node:path'
 import { fileURLToPath } from 'node:url'
 
 import * as plugin from '../lib/index.js'
 import { audit, render } from '../skill/scripts/audit.mjs'
 import { buildReport } from '../skill/scripts/review.mjs'
+import { buildPaperName, nextVersion, slugify, TYPES } from '../skill/scripts/paper-name.mjs'
 
 const root = dirname(dirname(fileURLToPath(import.meta.url)))
 const at = (...p) => join(root, ...p)
@@ -346,6 +348,62 @@ test('中英文文案齐备且键名一致', () => {
     Object.keys(en.meta).sort().join(','),
     '中英文键不一致',
   )
+})
+
+// ---------------------------------------------------------------- 论文命名
+test('命名规则文档存在且写明四段式', () => {
+  const doc = read('skill/references/11-files.md')
+  assert(doc.includes('YYYYMMDD-主题-文体-vN'), '缺少四段式说明')
+  assert(doc.includes('最终版'), '缺少禁词清单')
+})
+
+test('SKILL.md 有命名与归档一节', () => {
+  const body = read('skill/SKILL.md')
+  assert(/##\s*命名与归档/.test(body), '缺少「命名与归档」节')
+  assert(body.includes('paper-name.mjs'), '未指向命名脚本')
+  assert(/references\/11-files\.md/.test(body), '未指向 11-files.md')
+})
+
+test('slugify 去掉书名号与标点', () => {
+  assertEqual(slugify('《黄仁勋听证会》与身份'), '黄仁勋听证会与身份')
+  assertEqual(slugify('转译的中介：近代中国接受日本文化'), '转译的中介近代中国接受日')
+})
+
+test('命名是日期-主题-文体-版本', () => {
+  assertEqual(
+    buildPaperName({ title: '黄仁勋听证会', type: '论文', date: new Date('2026-12-06') }),
+    '20261206-黄仁勋听证会-论文-v1.md',
+  )
+  assertEqual(
+    buildPaperName({ title: '黄仁勋听证会', type: '短评', date: new Date('2026-12-06'), version: 3 }),
+    '20261206-黄仁勋听证会-短评-v3.md',
+  )
+})
+
+test('同题材再写自动进到下一版', () => {
+  const dir = mkdtempSync(join(tmpdir(), 'wenshi-name-'))
+  const first = buildPaperName({ title: '明代招由', type: '论文', date: new Date('2026-12-06') })
+  writeFileSync(join(dir, first), 'x', 'utf8')
+  assertEqual(nextVersion(dir, { title: '明代招由', type: '论文', date: new Date('2026-12-06') }), 2)
+  assertEqual(nextVersion(dir, { title: '另一篇', type: '论文', date: new Date('2026-12-06') }), 1)
+})
+
+test('未知文体与空标题被拒绝', () => {
+  let badType = false
+  try {
+    buildPaperName({ title: '题目', type: '散文' })
+  } catch {
+    badType = true
+  }
+  assert(badType, '未知文体应抛错')
+  assert(TYPES.includes('论文'), '文体白名单缺少「论文」')
+  let empty = false
+  try {
+    buildPaperName({ title: '《》', type: '论文' })
+  } catch {
+    empty = true
+  }
+  assert(empty, '空主题应抛错')
 })
 
 // ---------------------------------------------------------------- 汇总

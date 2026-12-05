@@ -27,7 +27,9 @@
   "scripts": {
     "test": "node test/smoke.mjs",
     "audit": "node skill/scripts/audit.mjs",
-    "review": "node skill/scripts/review.mjs"
+    "review": "node skill/scripts/review.mjs",
+    "name": "node skill/scripts/paper-name.mjs",
+    "name:new": "node skill/scripts/paper-name.mjs --touch"
   },
   "keywords": [
     "dsh",

@@ -89,9 +89,29 @@ whenToUse: 用户在处理史料、古籍、版本、考证、文学文本阐释
 | 5 证据台账 | 断言—材料—等级—反例，逐条上账 | `references/05-evidence.md` |
 | 6 写作 | 纪年、地名、职官、度量衡、引注、语体 | `references/06-chronology.md`、`07-citation.md`、`08-style.md` |
 | 7 复核 | 自审清单、审稿与答辩应答 | `references/09-review.md` |
+| 交付 | 文件命名、版本、归档 | `references/11-files.md` |
 | 全程 | 指导思想、经典引用、评价尺度、防贴标签 | `references/10-guiding.md` |
 
 **模板**（可直接抄成文件）：`templates/ledger.md`（证据台账）、`templates/source-card.md`（材料卡）、`templates/proposal.md`（开题一页纸）、`templates/response.md`（审稿应答）。
+
+## 命名与归档
+
+稿子一旦离开当前目录就会改名：邮箱附件、微信转发、U 盘拷贝、投稿系统上传，每一次都可能重名覆盖。所以文件名不许手起，按四段式：
+
+```
+YYYYMMDD-主题-文体-vN.md        例：20261206-黄仁勋听证会-论文-v2.md
+```
+
+- 日期是**首次成稿日**，不是修改日；主题取标题里最有辨识度的两到六字，去掉《》与标点；文体限定在 论文／综述／短评／开题／报告／书评／译文／审稿意见；版本只升不改。
+- 不许出现「最终版」「确定版」「副本」「最新」——这类词在对话结束的那一刻就失效了，排序时还全堆在最后。
+- 版本号不手算，用脚本：
+
+```bash
+node scripts/paper-name.mjs "《把中国人送上审判席》" --type 论文 --dir ./papers/2026
+node scripts/paper-name.mjs "标题" --type 论文 --dir ./papers/2026 --touch   # 顺手建骨架
+```
+
+同一篇的台账、缺口、审稿、定稿都共用主名加后缀（`-台账`、`-缺口`、`-审稿`、`-定稿`），排序时它们挨在一起，删正文不会漏台账。细则见 `references/11-files.md`。
 
 ## 三关：审稿、复核、定稿
 

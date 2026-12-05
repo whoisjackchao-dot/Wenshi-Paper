@@ -75,7 +75,7 @@ opencode debug skill | Select-String -Pattern "wenshi" -Context 0,3
 包自检：
 
 ```powershell
-node test/smoke.mjs                                     # 包结构与脚本行为，53 项
+node test/smoke.mjs                                     # 包结构与脚本行为，59 项
 node skill/scripts/audit.mjs test/fixture-clean.md      # 干净样本：0 问题
 node skill/scripts/audit.mjs test/fixture-final.md --final
 ```
@@ -144,17 +144,34 @@ node skill/scripts/audit.mjs test/fixture-final.md --final
 `--final` 的语义转换：初稿里的「页次待核」是合规的悬念标记，定稿里还是它就是没做完。
 同一个词，加不加 `--final`，判罚完全不同。
 
+## 论文命名 · 版本 · 归档
+
+稿子离开目录就会改名，于是重名覆盖。本包把命名变成规则：**`YYYYMMDD-主题-文体-vN.md`**
+
+```powershell
+node skill/scripts/paper-name.mjs "《把中国人送上审判席》" --type 论文 --dir D:\DSH\papers\2026
+# 20261206-把中国人送上审判席-论文-v1.md
+node skill/scripts/paper-name.mjs "把中国人送上审判席" --type 论文 --dir D:\DSH\papers\2026 --touch
+# 同名已有 v1 → 自动出 v2，并建好骨架
+```
+
+- 日期是**首次成稿日**；主题 2–6 字，去《》与标点；文体限 论文／综述／短评／开题／报告／书评／译文／审稿意见；版本**只升不改**。
+- 配套文件共用主名加后缀：`-台账`、`-缺口`、`-审稿`、`-定稿`，排序时挨在一起，删正文不会漏台账。
+- 禁词：最终版、确定版、副本、new、最新——它们在对话结束时就失效了。
+- 细则见 `references/11-files.md`。
+
 ## 目录
 
 ```
 Wenshi-Paper/
 ├── skill/
 │   ├── SKILL.md                路由、四条红线、三关、指导思想
-│   ├── references/01–10        选题 · 材料 · 批判 · 论证 · 证据 · 年代 · 引注 · 语体 · 审稿 · 指导思想
+│   ├── references/01–11        选题 · 材料 · 批判 · 论证 · 证据 · 年代 · 引注 · 语体 · 审稿 · 指导思想 · 命名归档
 │   ├── templates/              台账 · 材料卡 · 开题 · 审稿应答
 │   └── scripts/
 │       ├── audit.mjs           形式层与定稿门槛审计 CLI，零依赖
-│       └── review.mjs          审稿意见生成器（七节报告），零依赖
+│       ├── review.mjs          审稿意见生成器（七节报告），零依赖
+│       └── paper-name.mjs      论文文件命名器（日期-主题-文体-版本），零依赖
 ├── install.ps1 / install.sh    双平台安装器（PowerShell / bash）
 ├── package.json                DSH 插件清单
 ├── cordis.patch.yml            DSH 插入行
@@ -163,7 +180,7 @@ Wenshi-Paper/
 ├── icon.svg                    插件图标
 ├── docs/DESIGN.md              三个问题与架构映射
 ├── docs/DETAIL.md              插件详情页
-├── test/                       自检（53 项）与三份样本
+├── test/                       自检（59 项）与三份样本
 └── poc/                        真实 POC：稿子 + 台账 + 缺口 + 审稿意见
 ```
 
@@ -178,6 +195,8 @@ node skill/scripts/audit.mjs 稿件.md --strict        # 提示也计失败
 
 node skill/scripts/review.mjs 稿件.md --out 审稿意见.md
 node skill/scripts/review.mjs 稿件.md --era 民国 --final
+
+node skill/scripts/paper-name.mjs "标题" --type 论文 --dir ./papers/2026   # 起名
 ```
 
 退出码：`0` 通过 / `1` 有问题 / `2` 用法错误。
@@ -223,7 +242,7 @@ node skill/scripts/review.mjs 稿件.md --era 民国 --final
 ## 开发
 
 ```powershell
-node test/smoke.mjs            # 包结构 + 脚本行为，53 项
+node test/smoke.mjs            # 包结构 + 脚本行为，59 项
 node --check lib/index.js
 node --check skill/scripts/audit.mjs
 ```

@@ -263,16 +263,19 @@ export function audit(text, file, options = {}) {
         '删掉后读一遍：论点是否还在？不在了说明它本来就没被论证')
     }
 
+    // 注释行是著录与引文，不适用「段落过长」「长引文须有分析」这类正文规则
+    const isNote = /^\s*\[\^[^\]]+\]:/.test(block.text)
+
     // L1 段落过长
     const blockChinese = (block.text.match(/[\u4e00-\u9fff]/g) || []).length
-    if (blockChinese > 900) {
+    if (!isNote && blockChinese > 900) {
       push('L1', 'info', block.startLine, `段落过长（约 ${blockChinese} 字）`,
         '超过 15 行的段落通常混了两个论点，拆开')
     }
 
     // L3 长引文无分析
     const quotes = [...block.text.matchAll(/[「“]([^」”]{100,})[」”]/g)]
-    if (quotes.length > 0) {
+    if (!isNote && quotes.length > 0) {
       const quotedChars = quotes.reduce((sum, m) => sum + m[1].length, 0)
       if (quotedChars > blockChinese * 0.8) {
         push('L3', 'info', block.startLine, '长引文占本段八成以上，未见分析',
