@@ -1,0 +1,8 @@
+# dsh-wenshi：把「文史研究工作台」技能插入 profile 的配置树。
+#
+# 只做一件事：注册一个 cordis 插件行。技能内容全部在 skill/ 目录里，
+# 由 lib/index.js 在 apply() 时读取并注册进 skill 注册表。
+
+- insert:
+    - id: wenshi-skill
+      name: dsh-wenshi

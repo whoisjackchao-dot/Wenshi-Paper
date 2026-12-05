@@ -1,0 +1,114 @@
+{
+  "name": "dsh-wenshi",
+  "version": "0.2.0",
+  "description": "文史 · 治学与论证：DeepSeek Harness 技能插件 + OpenCode 技能，面向中国文学、史学、文献学的材料批判、史源与版本、论证构建与证据台账、纪年与地理沿革、古籍与档案引注、语体与审稿复核，附零依赖的稿件审计（含审稿/复核/定稿三关）脚本。",
+  "type": "module",
+  "main": "./lib/index.js",
+  "icon": "./icon.svg",
+  "exports": {
+    ".": "./lib/index.js",
+    "./cordis.patch.yml": "./cordis.patch.yml",
+    "./package.json": "./package.json",
+    "./locale/*.json": "./locale/*.json"
+  },
+  "files": [
+    "lib",
+    "skill",
+    "locale",
+    "docs",
+    "icon.svg",
+    "cordis.patch.yml",
+    "install.ps1",
+    "install.sh",
+    "AGENTS.md",
+    "README.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "test": "node test/smoke.mjs",
+    "audit": "node skill/scripts/audit.mjs",
+    "review": "node skill/scripts/review.mjs"
+  },
+  "keywords": [
+    "dsh",
+    "dsh-plugin",
+    "deepseek-harness",
+    "cordis",
+    "skill",
+    "agent-skill",
+    "opencode",
+    "opencode-skill",
+    "claude-code",
+    "wenshi",
+    "chinese-humanities",
+    "historiography",
+    "source-criticism",
+    "textual-criticism",
+    "philology",
+    "thesis"
+  ],
+  "license": "MIT",
+  "author": {
+    "name": "whoisjackchao-dot",
+    "url": "https://github.com/whoisjackchao-dot"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/whoisjackchao-dot/Wenshi-Paper.git"
+  },
+  "homepage": "https://github.com/whoisjackchao-dot/Wenshi-Paper#readme",
+  "bugs": {
+    "url": "https://github.com/whoisjackchao-dot/Wenshi-Paper/issues"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "dsh": {
+    "manifestVersion": 1,
+    "engines": {
+      "dsh": ">=0.2.0-rc.1"
+    },
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    }
+  },
+  "dshWorkshop": {
+    "schema": "omdsh-workshop-package/v1",
+    "type": "plugin",
+    "integration": {
+      "protocol": "harness-profile",
+      "artifact": "cordis.patch.yml"
+    },
+    "install": {
+      "mode": "transactional",
+      "adapter": "profile-bundle",
+      "failurePolicy": "generation-rollback",
+      "touchesCurrentBeforeActivation": false
+    },
+    "lifecycle": {
+      "activation": "restart-profile",
+      "dispose": "supported"
+    },
+    "permissions": [
+      "fs:read"
+    ],
+    "compatibility": {
+      "dshVersions": [
+        "0.2.0-rc.1",
+        "0.2.2-rc.1"
+      ]
+    },
+    "capability": {
+      "id": "wenshi",
+      "kind": "skill",
+      "invocation": "安装后在任一会话说「读一篇史料」「这个史料能证明什么」「考证」「版本对不上」「找不到前人研究」「论证跳步」「注释规范」「答辩怎么答」，模型会从技能目录加载 wenshi；也可用 /wenshi 显式调用。",
+      "expected": "wenshi 出现在会话可用技能目录中；加载后返回完整 SKILL.md 正文，资源基目录指向插件包内的 skill/ 目录，references/、templates/、scripts/ 均可按相对路径直接读取。"
+    },
+    "evidence": {
+      "install": "node test/smoke.mjs 通过；安装后 profile 配置树可见 wenshi-skill 行。",
+      "failureIsolation": "技能文件缺失或损坏时插件只告警、不影响 profile 启动。",
+      "hotReload": "技能正文随插件包版本更新，重启 profile 生效。",
+      "remove": "从 profile 移除 dsh-wenshi 即移除。"
+    }
+  }
+}
