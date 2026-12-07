@@ -3,7 +3,7 @@
 > 一套可复现、可迁移、可维护的学术与工程 Agent Skill 安装仓库。
 > 目标：同一套 skill，一次配置，同时部署到 OpenCode、DeepSeek Harness、Claude Code、Codex 或自定义 harness。
 
-> **位置说明：** 本目录位于 `Wenshi-Paper` 仓库的 `academic-skills-hub` 分支下的 `academic-skills-hub/` 子目录。你也可以把它单独克隆/复制为 `~/academic-skills-hub`，脚本中的相对路径不依赖仓库名。
+> **位置说明：** 本目录位于 `Wenshi-Paper` 仓库的 `academic-skills-hub/` 子目录（原 `academic-skills-hub` 分支）。你也可以把它单独克隆/复制为 `~/academic-skills-hub`，脚本中的相对路径不依赖仓库名。
 
 ---
 
