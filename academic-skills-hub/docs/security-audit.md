@@ -1,7 +1,7 @@
 # 安全审计记录
 
 **审计日期：** 2026-12-07  
-**审计对象：** `academic-skills-hub` 将被上传到 `whoisjackchao-dot/Wenshi-Paper` 的 `academic-skills-hub` 分支内容。  
+**审计对象：** `academic-skills-hub` 合并到 `main` 前的内容。  
 **审计范围：** 仓库中所有被 git 跟踪的文本文件；不包含 `vendor/`（第三方仓库，不随本仓库上传），不包含 `.git` 历史对象。
 
 ---

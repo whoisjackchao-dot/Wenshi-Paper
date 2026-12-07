@@ -14,6 +14,16 @@
 - `lib/index.js` 只做注册与 frontmatter 解析，不要往里塞业务逻辑。
 - `docs/`、`README.md` 是文档；`poc/` 是真实使用样本，改动它要说明理由。
 
+## 子项目：academic-skills-hub/
+
+`academic-skills-hub/` 是独立的安装/部署层，不属于 Wenshi 技能本身。
+它有自己的 `README.md`、`manifest.json`、`scripts/` 和 `docs/`。
+
+- 修改它时跑：`cd academic-skills-hub && make test`
+- 不要把它复制进 `skill/`
+- 不要让 `skill/` 依赖它
+- 它默认不进入 `dsh-wenshi` 的 npm 包（`package.json` 的 `files` 未包含）
+
 ## 改完必须跑
 
 ```powershell

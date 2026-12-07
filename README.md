@@ -9,6 +9,8 @@
 | OpenCode | 技能目录（`skills/<id>/SKILL.md`） | `~/.config/opencode/skills/wenshi/` |
 | Claude Code / 兼容来源 | 同上（OpenCode 会把 `~/.claude/skills` 作为兼容来源读） | `~/.claude/skills/wenshi/` |
 
+> 本仓库同时包含 [`academic-skills-hub/`](academic-skills-hub/README.md)（独立的学术/工程 Agent Skill 安装层），入口见 [ACADEMIC-SKILLS-HUB.md](ACADEMIC-SKILLS-HUB.md)。它不改变 `skill/` 下 Wenshi 的三方向边界。
+
 技能 ID 是 `wenshi`——OpenCode 的 ID 由**目录名**决定，所以安装后的目录必须叫 `wenshi`。
 
 ## 安装
