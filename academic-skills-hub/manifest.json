@@ -1,0 +1,457 @@
+{
+  "version": 1,
+  "name": "academic-skills-hub",
+  "default_vendor": "~/.local/share/academic-skills-hub/vendor",
+  "profiles": {
+    "core": [
+      "core"
+    ],
+    "full": [
+      "core",
+      "full"
+    ]
+  },
+  "skills": [
+    {
+      "id": "superpowers/brainstorming",
+      "tier": "core",
+      "repo": "obra/superpowers",
+      "dir": "superpowers",
+      "path": "skills/brainstorming",
+      "install_name": "brainstorming",
+      "mode": "symlink",
+      "license": "MIT",
+      "harness_skip": [
+        "opencode"
+      ]
+    },
+    {
+      "id": "superpowers/writing-plans",
+      "tier": "core",
+      "repo": "obra/superpowers",
+      "dir": "superpowers",
+      "path": "skills/writing-plans",
+      "install_name": "writing-plans",
+      "mode": "symlink",
+      "license": "MIT",
+      "harness_skip": [
+        "opencode"
+      ]
+    },
+    {
+      "id": "superpowers/executing-plans",
+      "tier": "core",
+      "repo": "obra/superpowers",
+      "dir": "superpowers",
+      "path": "skills/executing-plans",
+      "install_name": "executing-plans",
+      "mode": "symlink",
+      "license": "MIT",
+      "harness_skip": [
+        "opencode"
+      ]
+    },
+    {
+      "id": "superpowers/test-driven-development",
+      "tier": "core",
+      "repo": "obra/superpowers",
+      "dir": "superpowers",
+      "path": "skills/test-driven-development",
+      "install_name": "test-driven-development",
+      "mode": "symlink",
+      "license": "MIT",
+      "harness_skip": [
+        "opencode"
+      ]
+    },
+    {
+      "id": "superpowers/systematic-debugging",
+      "tier": "core",
+      "repo": "obra/superpowers",
+      "dir": "superpowers",
+      "path": "skills/systematic-debugging",
+      "install_name": "systematic-debugging",
+      "mode": "symlink",
+      "license": "MIT",
+      "harness_skip": [
+        "opencode"
+      ]
+    },
+    {
+      "id": "superpowers/verification-before-completion",
+      "tier": "core",
+      "repo": "obra/superpowers",
+      "dir": "superpowers",
+      "path": "skills/verification-before-completion",
+      "install_name": "verification-before-completion",
+      "mode": "symlink",
+      "license": "MIT",
+      "harness_skip": [
+        "opencode"
+      ]
+    },
+    {
+      "id": "superpowers/requesting-code-review",
+      "tier": "core",
+      "repo": "obra/superpowers",
+      "dir": "superpowers",
+      "path": "skills/requesting-code-review",
+      "install_name": "requesting-code-review",
+      "mode": "symlink",
+      "license": "MIT",
+      "harness_skip": [
+        "opencode"
+      ]
+    },
+    {
+      "id": "superpowers/receiving-code-review",
+      "tier": "core",
+      "repo": "obra/superpowers",
+      "dir": "superpowers",
+      "path": "skills/receiving-code-review",
+      "install_name": "receiving-code-review",
+      "mode": "symlink",
+      "license": "MIT",
+      "harness_skip": [
+        "opencode"
+      ]
+    },
+    {
+      "id": "superpowers/subagent-driven-development",
+      "tier": "core",
+      "repo": "obra/superpowers",
+      "dir": "superpowers",
+      "path": "skills/subagent-driven-development",
+      "install_name": "subagent-driven-development",
+      "mode": "symlink",
+      "license": "MIT",
+      "harness_skip": [
+        "opencode"
+      ]
+    },
+    {
+      "id": "superpowers/dispatching-parallel-agents",
+      "tier": "core",
+      "repo": "obra/superpowers",
+      "dir": "superpowers",
+      "path": "skills/dispatching-parallel-agents",
+      "install_name": "dispatching-parallel-agents",
+      "mode": "symlink",
+      "license": "MIT",
+      "harness_skip": [
+        "opencode"
+      ]
+    },
+    {
+      "id": "superpowers/using-git-worktrees",
+      "tier": "core",
+      "repo": "obra/superpowers",
+      "dir": "superpowers",
+      "path": "skills/using-git-worktrees",
+      "install_name": "using-git-worktrees",
+      "mode": "symlink",
+      "license": "MIT",
+      "harness_skip": [
+        "opencode"
+      ]
+    },
+    {
+      "id": "superpowers/finishing-a-development-branch",
+      "tier": "core",
+      "repo": "obra/superpowers",
+      "dir": "superpowers",
+      "path": "skills/finishing-a-development-branch",
+      "install_name": "finishing-a-development-branch",
+      "mode": "symlink",
+      "license": "MIT",
+      "harness_skip": [
+        "opencode"
+      ]
+    },
+    {
+      "id": "superpowers/writing-skills",
+      "tier": "core",
+      "repo": "obra/superpowers",
+      "dir": "superpowers",
+      "path": "skills/writing-skills",
+      "install_name": "writing-skills",
+      "mode": "symlink",
+      "license": "MIT",
+      "harness_skip": [
+        "opencode"
+      ]
+    },
+    {
+      "id": "superpowers/diagnosing-superpowers",
+      "tier": "core",
+      "repo": "obra/superpowers",
+      "dir": "superpowers",
+      "path": "skills/diagnosing-superpowers",
+      "install_name": "diagnosing-superpowers",
+      "mode": "symlink",
+      "license": "MIT",
+      "harness_skip": [
+        "opencode"
+      ]
+    },
+    {
+      "id": "superpowers/using-superpowers",
+      "tier": "core",
+      "repo": "obra/superpowers",
+      "dir": "superpowers",
+      "path": "skills/using-superpowers",
+      "install_name": "using-superpowers",
+      "mode": "symlink",
+      "license": "MIT",
+      "harness_skip": [
+        "opencode"
+      ]
+    },
+    {
+      "id": "zlq/office-academic-skill",
+      "tier": "core",
+      "repo": "zLanqing/codex-claude-academic-skills",
+      "dir": "codex-claude-academic-skills",
+      "path": "office-academic-skill",
+      "install_name": "office-academic-skill",
+      "mode": "symlink",
+      "license": "MIT"
+    },
+    {
+      "id": "zlq/research-writing-skill",
+      "tier": "core",
+      "repo": "zLanqing/codex-claude-academic-skills",
+      "dir": "codex-claude-academic-skills",
+      "path": "research-writing-skill",
+      "install_name": "research-writing-skill",
+      "mode": "symlink",
+      "license": "MIT"
+    },
+    {
+      "id": "zlq/scientific-toolkit-skill",
+      "tier": "core",
+      "repo": "zLanqing/codex-claude-academic-skills",
+      "dir": "codex-claude-academic-skills",
+      "path": "scientific-toolkit-skill",
+      "install_name": "scientific-toolkit-skill",
+      "mode": "symlink",
+      "license": "MIT"
+    },
+    {
+      "id": "aers/root",
+      "tier": "core",
+      "repo": "brycewang-stanford/Auto-Empirical-Research-Skills",
+      "dir": "Auto-Empirical-Research-Skills",
+      "path": ".",
+      "install_name": "auto-empirical-research-skills",
+      "mode": "symlink",
+      "license": "CC-BY-SA-4.0"
+    },
+    {
+      "id": "ganzhi/humanities-thesis",
+      "tier": "core",
+      "repo": "ganzhi-black/humanities-thesis-skill",
+      "dir": "humanities-thesis-skill",
+      "path": ".",
+      "install_name": "humanities-thesis",
+      "mode": "symlink",
+      "license": "MIT"
+    },
+    {
+      "id": "orchestra/router",
+      "tier": "core",
+      "repo": "Orchestra-Research/AI-Research-SKILLs",
+      "dir": "AI-Research-SKILLs",
+      "path": ".",
+      "install_name": "orchestra-ai-research",
+      "mode": "router",
+      "router_dir": "skills/orchestra-ai-research",
+      "license": "MIT"
+    },
+    {
+      "id": "ccpm/ccpm",
+      "tier": "full",
+      "repo": "automazeio/ccpm",
+      "dir": "ccpm",
+      "path": "skill/ccpm",
+      "install_name": "ccpm",
+      "mode": "symlink",
+      "license": "MIT"
+    },
+    {
+      "id": "lottshin/scholar-kit",
+      "tier": "full",
+      "repo": "lottshin/scholar-kit",
+      "dir": "scholar-kit",
+      "path": ".",
+      "install_name": "scholar-kit",
+      "mode": "symlink",
+      "license": "MIT"
+    },
+    {
+      "id": "cnki/cnki-search",
+      "tier": "full",
+      "repo": "cookjohn/cnki-skills",
+      "dir": "cnki-skills",
+      "path": "skills/cnki-search",
+      "install_name": "cnki-search",
+      "mode": "symlink",
+      "license": "NOASSERTION"
+    },
+    {
+      "id": "cnki/cnki-advanced-search",
+      "tier": "full",
+      "repo": "cookjohn/cnki-skills",
+      "dir": "cnki-skills",
+      "path": "skills/cnki-advanced-search",
+      "install_name": "cnki-advanced-search",
+      "mode": "symlink",
+      "license": "NOASSERTION"
+    },
+    {
+      "id": "cnki/cnki-parse-results",
+      "tier": "full",
+      "repo": "cookjohn/cnki-skills",
+      "dir": "cnki-skills",
+      "path": "skills/cnki-parse-results",
+      "install_name": "cnki-parse-results",
+      "mode": "symlink",
+      "license": "NOASSERTION"
+    },
+    {
+      "id": "cnki/cnki-navigate-pages",
+      "tier": "full",
+      "repo": "cookjohn/cnki-skills",
+      "dir": "cnki-skills",
+      "path": "skills/cnki-navigate-pages",
+      "install_name": "cnki-navigate-pages",
+      "mode": "symlink",
+      "license": "NOASSERTION"
+    },
+    {
+      "id": "cnki/cnki-paper-detail",
+      "tier": "full",
+      "repo": "cookjohn/cnki-skills",
+      "dir": "cnki-skills",
+      "path": "skills/cnki-paper-detail",
+      "install_name": "cnki-paper-detail",
+      "mode": "symlink",
+      "license": "NOASSERTION"
+    },
+    {
+      "id": "cnki/cnki-journal-search",
+      "tier": "full",
+      "repo": "cookjohn/cnki-skills",
+      "dir": "cnki-skills",
+      "path": "skills/cnki-journal-search",
+      "install_name": "cnki-journal-search",
+      "mode": "symlink",
+      "license": "NOASSERTION"
+    },
+    {
+      "id": "cnki/cnki-journal-index",
+      "tier": "full",
+      "repo": "cookjohn/cnki-skills",
+      "dir": "cnki-skills",
+      "path": "skills/cnki-journal-index",
+      "install_name": "cnki-journal-index",
+      "mode": "symlink",
+      "license": "NOASSERTION"
+    },
+    {
+      "id": "cnki/cnki-journal-toc",
+      "tier": "full",
+      "repo": "cookjohn/cnki-skills",
+      "dir": "cnki-skills",
+      "path": "skills/cnki-journal-toc",
+      "install_name": "cnki-journal-toc",
+      "mode": "symlink",
+      "license": "NOASSERTION"
+    },
+    {
+      "id": "cnki/cnki-download",
+      "tier": "full",
+      "repo": "cookjohn/cnki-skills",
+      "dir": "cnki-skills",
+      "path": "skills/cnki-download",
+      "install_name": "cnki-download",
+      "mode": "symlink",
+      "license": "NOASSERTION"
+    },
+    {
+      "id": "cnki/cnki-export",
+      "tier": "full",
+      "repo": "cookjohn/cnki-skills",
+      "dir": "cnki-skills",
+      "path": "skills/cnki-export",
+      "install_name": "cnki-export",
+      "mode": "symlink",
+      "license": "NOASSERTION"
+    },
+    {
+      "id": "master-cai/research-paper-writing",
+      "tier": "full",
+      "repo": "Master-cai/Research-Paper-Writing-Skills",
+      "dir": "Research-Paper-Writing-Skills",
+      "path": "research-paper-writing",
+      "install_name": "research-paper-writing",
+      "mode": "symlink",
+      "license": "MIT"
+    },
+    {
+      "id": "yanlin/skill-thesis-writer",
+      "tier": "full",
+      "repo": "yanlin-cheng/skill-thesis-writer",
+      "dir": "skill-thesis-writer",
+      "path": ".",
+      "install_name": "skill-thesis-writer",
+      "mode": "symlink",
+      "license": "MulanPSL-2.0"
+    },
+    {
+      "id": "case-method/case-method",
+      "tier": "full",
+      "repo": "ChauMingTsun-lab/case-method-skill",
+      "dir": "case-method-skill",
+      "path": "case-method",
+      "install_name": "case-method",
+      "mode": "symlink",
+      "license": "NOASSERTION"
+    },
+    {
+      "id": "grounded/constructivist",
+      "tier": "full",
+      "repo": "maydengximin-sketch/constructivist-grounded-theory-skill",
+      "dir": "constructivist-grounded-theory-skill",
+      "path": ".",
+      "install_name": "constructivist-grounded-theory",
+      "mode": "symlink",
+      "license": "MIT"
+    },
+    {
+      "id": "sociology/router",
+      "tier": "full",
+      "repo": "qianmeng123456/sociology-research-skills",
+      "dir": "sociology-research-skills",
+      "path": ".",
+      "install_name": "sociology-research",
+      "mode": "router",
+      "router_dir": "skills/sociology-research",
+      "license": "NOASSERTION"
+    },
+    {
+      "id": "ajs/router",
+      "tier": "full",
+      "repo": "brycewang-stanford/Awesome-Journal-Skills",
+      "dir": "Awesome-Journal-Skills",
+      "path": ".",
+      "install_name": "awesome-journal-skills",
+      "mode": "router",
+      "router_dir": "skills/awesome-journal-skills",
+      "license": "MIT",
+      "optional": true,
+      "no_git": true,
+      "tarball": "https://codeload.github.com/brycewang-stanford/Awesome-Journal-Skills/tar.gz/refs/heads/main"
+    }
+  ]
+}

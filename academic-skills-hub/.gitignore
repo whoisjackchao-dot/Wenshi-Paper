@@ -1,0 +1,6 @@
+vendor/
+*.tar.gz
+__pycache__/
+*.pyc
+.DS_Store
+.venv/
